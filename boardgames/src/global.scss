@@ -245,3 +245,8 @@ ion-alert {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* An empty toolbar that only reserves the phone's status bar / notch area */
+.safe-area-bar {
+  --min-height: 0;
+}
