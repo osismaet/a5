@@ -1,2 +1,53 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+:root {
+  color-scheme: light;
+
+  /* ---- App palette ---- */
+  --app-dark: #392326;        /* dark brown: text, buttons, selected states */
+  --app-light-brown: #775d63; /* light brown: secondary text, outlines */
+  --app-surface: #f5f9fa;     /* blue: cards and inputs */
+  --app-blue: #d6eef4;        /* other blue: accents, highlights */
+  --app-border: #b8d1da;      /* tab bar outline (sampled from the Figma) */
+  --app-star: #e8c547;        /* rating stars */
+  --app-danger: #b3261e;      /* delete / destructive actions */
+
+  /* ---- Ionic font ---- */
+  --ion-font-family: 'DM Sans', sans-serif;
+
+  /* ---- Ionic base colors ---- */
+  --ion-background-color: #ffffff;
+  --ion-background-color-rgb: 255, 255, 255;
+  --ion-text-color: #392326;
+  --ion-text-color-rgb: 57, 35, 38;
+
+  /* primary = dark brown */
+  --ion-color-primary: #392326;
+  --ion-color-primary-rgb: 57, 35, 38;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #321f21;
+  --ion-color-primary-tint: #4d393c;
+
+  /* secondary = light brown */
+  --ion-color-secondary: #775d63;
+  --ion-color-secondary-rgb: 119, 93, 99;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #695257;
+  --ion-color-secondary-tint: #856d73;
+
+  /* tertiary = the other blue (dark text on top of it) */
+  --ion-color-tertiary: #d6eef4;
+  --ion-color-tertiary-rgb: 214, 238, 244;
+  --ion-color-tertiary-contrast: #392326;
+  --ion-color-tertiary-contrast-rgb: 57, 35, 38;
+  --ion-color-tertiary-shade: #bcd1d7;
+  --ion-color-tertiary-tint: #daf0f5;
+
+  /* danger = delete actions */
+  --ion-color-danger: #b3261e;
+  --ion-color-danger-rgb: 179, 38, 30;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #9e211a;
+  --ion-color-danger-tint: #bb3b34;
+}
