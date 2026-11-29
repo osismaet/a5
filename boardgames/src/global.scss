@@ -25,13 +25,223 @@
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+/* ==========================================================
+   Board game app global styles
+   ========================================================== */
+
+/* ---------- Typography ---------- */
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--app-dark);
+  background: #ffffff;
+}
+
+h1, h2, h3 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--app-dark);
+}
+
+/* Big page titles ("Game Collection", "What to play today?") */
+.page-title {
+  font-size: 2rem;
+  line-height: 1.15;
+  font-weight: 700;
+  margin: 24px 16px 12px;
+}
+
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 24px 16px 8px;
+}
+
+.field-label {
+  display: block;
+  font-weight: 700;
+  margin: 18px 0 6px;
+}
+
+.muted {
+  color: var(--app-light-brown);
+}
+
+/* ---------- Layout basics ---------- */
+ion-content {
+  --background: #ffffff;
+}
+
+ion-header ion-toolbar {
+  --background: transparent;
+  --border-width: 0;
+}
+
+ion-header::after {
+  display: none; /* removes the default toolbar bottom border */
+}
+
+.page-padding {
+  padding: 0 16px;
+}
+
+/* ---------- Cards (GameCard, PlayCard, StatTile) ---------- */
+.card {
+  background: var(--app-surface);
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+
+/* ---------- Buttons ---------- */
+ion-button {
+  --border-radius: 12px;
+  --box-shadow: none;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  min-height: 44px; /* tap target */
+}
+
+ion-button[fill='outline'] {
+  --border-color: var(--app-light-brown);
+  --border-width: 1.5px;
+  --color: var(--app-dark);
+}
+
+ion-button[fill='clear'] {
+  --color: var(--app-dark);
+}
+
+/* Floating "Log play" button, sits above the tab bar */
+.log-play-fab {
+  --background: var(--app-dark);
+  --color: #ffffff;
+  --border-radius: 12px;
+  --padding-start: 18px;
+  --padding-end: 18px;
+  margin-bottom: 8px;
+}
+
+/* ---------- Form fields ---------- */
+/* Add class="app-field" to ion-input, ion-textarea, ion-select */
+.app-field {
+  --background: var(--app-surface);
+  --border-radius: 12px;
+  --padding-start: 14px;
+  --padding-end: 14px;
+  --color: var(--app-dark);
+  --placeholder-color: var(--app-light-brown);
+  --placeholder-opacity: 1;
+  background: var(--app-surface);
+  border-radius: 12px;
+  min-height: 48px;
+}
+
+.error-text {
+  color: var(--app-danger);
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+/* ---------- Chips (player chips, filters) ---------- */
+ion-chip {
+  --background: var(--app-surface);
+  --color: var(--app-dark);
+  border: 1.5px solid var(--app-border);
+  min-height: 44px;
+  font-weight: 500;
+}
+
+ion-chip.chip-active {
+  --background: var(--app-light-brown);
+  --color: #ffffff;
+  border-color: var(--app-light-brown);
+}
+
+/* ---------- Owned / Wishlist segment (underline style) ---------- */
+ion-segment {
+  --background: transparent;
+}
+
+ion-segment-button {
+  --color: var(--app-light-brown);
+  --color-checked: var(--app-dark);
+  --indicator-color: var(--app-dark);
+  --background-checked: transparent;
+  text-transform: none;
+  font-weight: 700;
+  min-height: 44px;
+}
+
+ion-segment-button::part(indicator-background) {
+  background: var(--app-dark);
+  height: 3px;
+  border-radius: 3px;
+}
+
+/* ---------- Floating pill tab bar ---------- */
+ion-tab-bar {
+  --background: var(--app-surface);
+  --border: 0;
+  --color: var(--app-dark);
+  --color-selected: var(--app-dark);
+  height: 76px;
+  margin: 0 16px calc(12px + env(safe-area-inset-bottom));
+  border: 1.5px solid var(--app-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+ion-tab-button {
+  --padding-top: 0;
+  --padding-bottom: 0;
+  min-height: 44px;
+}
+
+ion-tab-button ion-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* icon sits in a circle; filled circle when the tab is selected */
+ion-tab-button ion-icon {
+  width: 26px;
+  height: 26px;
+  padding: 8px;
+  box-sizing: content-box;
+  border-radius: 50%;
+  transition: background 0.2s, color 0.2s;
+}
+
+ion-tab-button.tab-selected ion-icon {
+  background: var(--app-dark);
+  color: #ffffff;
+}
+
+/* ---------- Toasts and alerts (feedback + confirmations) ---------- */
+ion-toast {
+  --background: var(--app-dark);
+  --color: #ffffff;
+  --border-radius: 12px;
+  --button-color: var(--app-blue);
+}
+
+ion-alert {
+  --background: #ffffff;
+  --border-radius: 16px;
+  --ion-text-color: var(--app-dark);
+}
+
+/* ---------- Accessibility ---------- */
+:focus-visible {
+  outline: 3px solid var(--app-light-brown);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
