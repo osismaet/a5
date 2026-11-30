@@ -1,1 +1,6 @@
-<p>empty-state works!</p>
+<div class="empty">
+  <p class="empty-title">{{ title() }}</p>
+  @if (message(); as text) {
+    <p class="empty-message">{{ text }}</p>
+  }
+</div>
