@@ -1,13 +1,22 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>collection</ion-title>
-  </ion-toolbar>
+<ion-header class="ion-no-border">
+  <ion-toolbar class="safe-area-bar"></ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">collection</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <h1 class="page-title">Game Collection</h1>
+
+  <div class="page-padding">
+    <ion-button (click)="addGame()">Add game</ion-button>
+  </div>
+
+  <!-- Temp list for testing purposes -->
+  <ion-list>
+    @for (game of games$ | async; track game.id) {
+      <ion-item button detail (click)="openGame(game.id!)">
+        <ion-label>{{ game.name }}</ion-label>
+      </ion-item>
+    }
+  </ion-list>
+
+  <app-log-play-fab slot="fixed" />
 </ion-content>
