@@ -1,13 +1,31 @@
-<ion-header [translucent]="true">
+<ion-header class="ion-no-border">
   <ion-toolbar>
-    <ion-title>game-detail</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button
+        defaultHref="/tabs/games"
+        text=""
+        color="primary"
+        aria-label="Back to game collection"
+      ></ion-back-button>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button color="primary" aria-label="Edit game" (click)="edit()">
+        <ion-icon slot="icon-only" name="pencil" aria-hidden="true"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">game-detail</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  @if (game$ | async; as game) {
+    <h1 class="page-title">{{ game.name }}</h1>
+    <p class="page-padding">
+      {{ game.minPlayers }}-{{ game.maxPlayers }} players · {{ game.playTime }} min · played
+      {{ game.timesPlayed }} times
+    </p>
+    <p class="page-padding muted">build full screen later.</p>
+  }
+
+  <!-- Opens the Log Play form with this game preselected -->
+  <app-log-play-fab slot="fixed" [gameId]="+id()" />
 </ion-content>
