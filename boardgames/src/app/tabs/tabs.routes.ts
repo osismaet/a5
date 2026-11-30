@@ -8,27 +8,38 @@ export const routes: Routes = [
     component: TabsPage,
     children: [
       {
-        path: 'tab1',
-        loadComponent: () => import('../tab1/tab1.page').then((m) => m.Tab1Page),
+        path: 'home',
+        loadComponent: () => import('../pages/home/home.page').then((m) => m.HomePage),
       },
       {
-        path: 'tab2',
-        loadComponent: () => import('../tab2/tab2.page').then((m) => m.Tab2Page),
+        path: 'games',
+        loadComponent: () =>
+          import('../pages/collection/collection.page').then((m) => m.CollectionPage),
       },
       {
-        path: 'tab3',
-        loadComponent: () => import('../tab3/tab3.page').then((m) => m.Tab3Page),
+        // Game Detail stays inside the Games tab, so the tab bar remains visible
+        path: 'games/:id',
+        loadComponent: () =>
+          import('../pages/game-detail/game-detail.page').then((m) => m.GameDetailPage),
+      },
+      {
+        path: 'logs',
+        loadComponent: () => import('../pages/logs/logs.page').then((m) => m.LogsPage),
+      },
+      {
+        path: 'stats',
+        loadComponent: () => import('../pages/stats/stats.page').then((m) => m.StatsPage),
       },
       {
         path: '',
-        redirectTo: '/tabs/tab1',
+        redirectTo: '/tabs/home',
         pathMatch: 'full',
       },
     ],
   },
   {
     path: '',
-    redirectTo: '/tabs/tab1',
+    redirectTo: '/tabs/home',
     pathMatch: 'full',
   },
 ];
