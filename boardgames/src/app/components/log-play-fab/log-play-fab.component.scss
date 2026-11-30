@@ -1,0 +1,7 @@
+/* Floats in the bottom-right corner of the page, above the tab bar */
+:host {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10;
+}
