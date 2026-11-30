@@ -1,13 +1,17 @@
-<ion-header [translucent]="true">
+<ion-header class="ion-no-border">
   <ion-toolbar>
-    <ion-title>log-play-form</ion-title>
+    <ion-buttons slot="start">
+      <ion-button color="primary" aria-label="Close without saving" (click)="close()">
+        <ion-icon slot="icon-only" name="close" aria-hidden="true"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">log-play-form</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <h1 class="page-title">{{ isEdit() ? 'Edit play' : 'Log play' }}</h1>
+  <p class="page-padding muted">form later</p>
+  @if (gameId()) {
+    <p class="page-padding">Game {{ gameId() }} will be preselected here.</p>
+  }
 </ion-content>
