@@ -4,7 +4,31 @@
 
 <ion-content>
   <h1 class="page-title">Stats</h1>
-  <p class="page-padding muted">build later</p>
+
+  @if (overall$ | async; as overall) {
+    <div class="tiles">
+      <app-stat-tile [value]="overall.gamesOwned" label="games owned" />
+      <app-stat-tile [value]="overall.totalPlays" label="total plays" />
+      <app-stat-tile [value]="formatDuration(overall.totalMinutes)" label="total playtime" />
+    </div>
+  }
+
+  <h2 class="section-title">Most played games</h2>
+
+  @if (mostPlayed$ | async; as ranked) {
+    @if (ranked.length === 0) {
+      <app-empty-state
+        title="No plays yet!"
+        message="Log a play and your most played games will show up here."
+      />
+    } @else {
+      <ol class="ranking">
+        @for (game of ranked; track game.id) {
+          <li><app-game-card [game]="game" [showTotalTime]="true" /></li>
+        }
+      </ol>
+    }
+  }
 
   <app-log-play-fab slot="fixed" />
 </ion-content>

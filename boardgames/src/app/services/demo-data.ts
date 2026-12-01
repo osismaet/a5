@@ -22,16 +22,16 @@ const GAMES: NewGame[] = [
     notes: 'Love this game! A staple in my family, even our grandparents love it.' },
   { name: 'Mille Bornes', minPlayers: 2, maxPlayers: 6, playTime: 25, complexity: 3, status: 'owned', rating: 4, favorite: false,
     notes: 'Quick card game, great with teams.' },
-  { name: 'Catan', minPlayers: 3, maxPlayers: 4, playTime: 90, complexity: 3, status: 'owned', rating: 5, favorite: false, notes: '' },
-  { name: 'Azul', minPlayers: 2, maxPlayers: 4, playTime: 40, complexity: 2, status: 'wishlist', rating: 0, favorite: false,
-    notes: 'Heard this one is beautiful.' },
+  { name: 'Ticket to Ride: Europe', minPlayers: 2, maxPlayers: 5, playTime: 60, complexity: 4, status: 'owned', rating: 5, favorite: false, notes: '' },
+  { name: 'One Night Werewolf', minPlayers: 3, maxPlayers: 10, playTime: 10, complexity: 1, status: 'wishlist', rating: 0, favorite: false,
+    notes: 'Friend recommended it!' },
 ];
 
 /** [game name, number of plays, typical minutes] */
 const PLAY_PLAN: [string, number, number][] = [
   ['Five Crowns', 12, 45],
   ['Mille Bornes', 6, 30],
-  ['Catan', 3, 95],
+  ['Ticket to Ride: Europe', 3, 95],
 ];
 
 /** Small deterministic random generator so the demo data is the same every time. */

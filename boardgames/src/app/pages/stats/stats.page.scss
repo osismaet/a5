@@ -1,0 +1,26 @@
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0 16px;
+}
+
+/* Numbered list: the number sits to the left of each card, like the wireframe */
+.ranking {
+  list-style: decimal;
+  margin: 0;
+  padding: 8px 16px 96px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ranking li {
+  padding-left: 4px;
+  font-weight: 700;
+}
+
+/* the card inside shouldn't inherit the bold number styling */
+.ranking li app-game-card {
+  font-weight: 400;
+}
