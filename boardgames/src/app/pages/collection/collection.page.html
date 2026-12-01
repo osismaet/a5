@@ -9,14 +9,21 @@
     <ion-button (click)="addGame()">Add game</ion-button>
   </div>
 
-  <!-- Temp list for testing purposes -->
-  <ion-list>
-    @for (game of games$ | async; track game.id) {
-      <ion-item button detail (click)="openGame(game.id!)">
-        <ion-label>{{ game.name }}</ion-label>
-      </ion-item>
+  <!-- games is null until the database answers, so there's no flash of the empty state -->
+  @if (games$ | async; as games) {
+    @if (games.length === 0) {
+      <app-empty-state
+        title="No games yet!"
+        message="Add a game by tapping the 'Add game' button above!"
+      />
+    } @else {
+      <div class="game-grid">
+        @for (game of games; track game.id) {
+          <app-game-card [game]="game" />
+        }
+      </div>
     }
-  </ion-list>
+  }
 
   <app-log-play-fab slot="fixed" />
 </ion-content>

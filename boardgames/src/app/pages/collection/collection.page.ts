@@ -1,16 +1,9 @@
 import { AsyncPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
-import {
-  IonButton,
-  IonContent,
-  IonHeader,
-  IonItem,
-  IonLabel,
-  IonList,
-  IonToolbar,
-  NavController,
-} from '@ionic/angular';
+import { IonButton, IonContent, IonHeader, IonToolbar, NavController } from '@ionic/angular';
 
+import { EmptyStateComponent } from '../../components/empty-state/empty-state.component';
+import { GameCardComponent } from '../../components/game-card/game-card.component';
 import { LogPlayFabComponent } from '../../components/log-play-fab/log-play-fab.component';
 import { GameService } from '../../services/game.service';
 
@@ -20,12 +13,11 @@ import { GameService } from '../../services/game.service';
   styleUrls: ['./collection.page.scss'],
   imports: [
     AsyncPipe,
+    EmptyStateComponent,
+    GameCardComponent,
     IonButton,
     IonContent,
     IonHeader,
-    IonItem,
-    IonLabel,
-    IonList,
     IonToolbar,
     LogPlayFabComponent,
   ],
@@ -33,12 +25,7 @@ import { GameService } from '../../services/game.service';
 export class CollectionPage {
   private readonly nav = inject(NavController);
 
-  /** temp list for testing purposes */
   readonly games$ = inject(GameService).games$;
-
-  openGame(id: number): void {
-    this.nav.navigateForward(['/tabs/games', id]);
-  }
 
   addGame(): void {
     this.nav.navigateForward('/game/new');
