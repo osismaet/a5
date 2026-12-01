@@ -1,6 +1,141 @@
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 16px;
+}
+
+/* ---- Search box ---- */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 16px;
+  border: 1.5px solid var(--app-dark);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--app-dark);
+}
+
+.search:focus-within {
+  outline: 3px solid var(--app-light-brown);
+  outline-offset: 2px;
+}
+
+.search ion-icon {
+  flex: none;
+  font-size: 1.25rem;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--app-dark);
+}
+
+.search input::placeholder {
+  color: var(--app-light-brown);
+}
+
+/* ---- Sort / Filters / Add game ---- */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.button-row ion-button {
+  margin: 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--app-dark);
+  color: #ffffff;
+  font-size: 0.75rem;
+}
+
+/* ---- Cards ---- */
+/* Two cards per row, like the wireframe. The bottom padding keeps the last
+   row from hiding under the floating "Log play" button. */
 .game-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   padding: 16px 16px 96px;
+}
+
+.clear-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+/* ---- Filters sheet ---- */
+.filters-modal {
+  --border-radius: 24px 24px 0 0;
+}
+
+.sheet {
+  padding: 24px 16px 32px;
+}
+
+.sheet-title {
+  margin: 0 0 8px;
+  font-size: 1.4rem;
+}
+
+.group-label {
+  margin: 20px 0 8px;
+  font-weight: 700;
+}
+
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Each chip is a real button so keyboards and screen readers can use it */
+.chip {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--app-border);
+  border-radius: 999px;
+  background: var(--app-surface);
+  color: var(--app-dark);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.chip.active {
+  background: var(--app-light-brown);
+  border-color: var(--app-light-brown);
+  color: #ffffff;
+}
+
+.sheet-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+#games-shown {
+  margin-left: 15px;
+
 }

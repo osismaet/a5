@@ -5,25 +5,156 @@
 <ion-content>
   <h1 class="page-title">Game Collection</h1>
 
-  <div class="page-padding">
-    <ion-button (click)="addGame()">Add game</ion-button>
+  <div class="controls">
+    <label class="search">
+      <ion-icon name="search-outline" aria-hidden="true"></ion-icon>
+      <input
+        type="search"
+        placeholder="Search games"
+        aria-label="Search games"
+        autocomplete="off"
+        [value]="query()"
+        (input)="onSearch($event)"
+      />
+    </label>
+
+    <div class="button-row">
+      <ion-button
+        fill="outline"
+        size="small"
+        [attr.aria-label]="'Sort by, currently ' + sortLabel()"
+        (click)="openSort()"
+      >
+        <ion-icon slot="start" name="chevron-down" aria-hidden="true"></ion-icon>
+        Sort by
+      </ion-button>
+
+      <ion-button
+        fill="outline"
+        size="small"
+        [attr.aria-label]="activeFilterCount() > 0 ? 'Filters, ' + activeFilterCount() + ' active' : 'Filters'"
+        (click)="filtersOpen.set(true)"
+      >
+        <ion-icon slot="start" name="options-outline" aria-hidden="true"></ion-icon>
+        Filters
+        @if (activeFilterCount() > 0) {
+          <span class="badge" aria-hidden="true">{{ activeFilterCount() }}</span>
+        }
+      </ion-button>
+
+      <ion-button size="small" (click)="addGame()">
+        <ion-icon slot="start" name="add" aria-hidden="true"></ion-icon>
+        Add game
+      </ion-button>
+    </div>
+
+    <ion-segment [value]="segment()" (ionChange)="onSegment($event)" aria-label="Show owned games or wishlist">
+      <ion-segment-button value="owned"><ion-label>Owned</ion-label></ion-segment-button>
+      <ion-segment-button value="wishlist"><ion-label>Wishlist</ion-label></ion-segment-button>
+    </ion-segment>
   </div>
 
-  <!-- games is null until the database answers, so there's no flash of the empty state -->
-  @if (games$ | async; as games) {
-    @if (games.length === 0) {
-      <app-empty-state
-        title="No games yet!"
-        message="Add a game by tapping the 'Add game' button above!"
-      />
-    } @else {
+  @if (ready()) {
+    <!-- Tells screen reader users how many games are showing after each search or filter change -->
+    <p class="sr-only" aria-live="polite" id="games-shown">
+      {{ visible().length }} {{ visible().length === 1 ? 'game' : 'games' }} shown
+    </p>
+
+    @if (visible().length > 0) {
       <div class="game-grid">
-        @for (game of games; track game.id) {
+        @for (game of visible(); track game.id) {
           <app-game-card [game]="game" />
         }
       </div>
+    } @else if (inSegmentCount() === 0) {
+      <!-- Nothing in this tab at all -->
+      @if (segment() === 'owned') {
+        <app-empty-state
+          title="No games yet!"
+          message="Add a game by tapping the 'Add game' button above!"
+        />
+      } @else {
+        <app-empty-state
+          title="Your wishlist is empty!"
+          message="Add a game and choose 'Wishlist' to keep track of games you want."
+        />
+      }
+    } @else {
+      <!-- Games exist, but the search or filters hide them all -->
+      <app-empty-state
+        title="No games match."
+        message="Try a different search or loosen your filters."
+      />
+      @if (isNarrowedDown()) {
+        <div class="clear-row">
+          <ion-button fill="outline" size="small" (click)="clearSearchAndFilters()">
+            Clear search and filters
+          </ion-button>
+        </div>
+      }
     }
   }
 
   <app-log-play-fab slot="fixed" />
 </ion-content>
+
+<!-- Filters: slides up from the bottom. Changes apply right away behind the sheet. -->
+<ion-modal
+  class="filters-modal"
+  [isOpen]="filtersOpen()"
+  (didDismiss)="filtersOpen.set(false)"
+  [initialBreakpoint]="0.85"
+  [breakpoints]="[0, 0.85, 1]"
+>
+  <ng-template>
+    <ion-content>
+      @let f = filters();
+      <div class="sheet">
+        <h2 class="sheet-title">Filters</h2>
+
+        <p class="group-label" id="players-label">Number of players</p>
+        <div class="chip-group" role="group" aria-labelledby="players-label">
+          <button type="button" class="chip" [class.active]="f.players === null"
+                  [attr.aria-pressed]="f.players === null" (click)="patchFilters({ players: null })">Any</button>
+          @for (n of playerOptions; track n) {
+            <button type="button" class="chip" [class.active]="f.players === n"
+                    [attr.aria-pressed]="f.players === n" (click)="patchFilters({ players: n })">{{ n }}</button>
+          }
+        </div>
+
+        <p class="group-label" id="time-label">Play time (up to)</p>
+        <div class="chip-group" role="group" aria-labelledby="time-label">
+          <button type="button" class="chip" [class.active]="f.maxMinutes === null"
+                  [attr.aria-pressed]="f.maxMinutes === null" (click)="patchFilters({ maxMinutes: null })">Any</button>
+          @for (t of timeOptions; track t.value) {
+            <button type="button" class="chip" [class.active]="f.maxMinutes === t.value"
+                    [attr.aria-pressed]="f.maxMinutes === t.value" (click)="patchFilters({ maxMinutes: t.value })">{{ t.label }}</button>
+          }
+        </div>
+
+        <p class="group-label" id="complexity-label">Complexity (up to)</p>
+        <div class="chip-group" role="group" aria-labelledby="complexity-label">
+          <button type="button" class="chip" [class.active]="f.maxComplexity === null"
+                  [attr.aria-pressed]="f.maxComplexity === null" (click)="patchFilters({ maxComplexity: null })">Any</button>
+          @for (c of complexityOptions; track c) {
+            <button type="button" class="chip" [class.active]="f.maxComplexity === c"
+                    [attr.aria-pressed]="f.maxComplexity === c" (click)="patchFilters({ maxComplexity: c })">{{ c }}</button>
+          }
+        </div>
+
+        <p class="group-label" id="fav-label">Favorites</p>
+        <div class="chip-group" role="group" aria-labelledby="fav-label">
+          <button type="button" class="chip" [class.active]="f.favoritesOnly"
+                  [attr.aria-pressed]="f.favoritesOnly" (click)="patchFilters({ favoritesOnly: !f.favoritesOnly })">Favorites only</button>
+        </div>
+
+        <div class="sheet-actions">
+          <ion-button fill="outline" [disabled]="activeFilterCount() === 0" (click)="resetFilters()">Reset</ion-button>
+          <ion-button (click)="filtersOpen.set(false)">
+            Show {{ visible().length }} {{ visible().length === 1 ? 'game' : 'games' }}
+          </ion-button>
+        </div>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>
