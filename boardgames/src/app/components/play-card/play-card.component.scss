@@ -1,0 +1,43 @@
+:host {
+  display: block;
+}
+
+.play-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--app-dark);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+
+.title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.name {
+  font-weight: 700;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.date {
+  flex: none;
+  font-size: 0.9rem;
+}
+
+.fact {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--app-light-brown);
+}
+
+.fact ion-icon {
+  flex: none;
+  font-size: 1rem;
+}

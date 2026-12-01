@@ -1,1 +1,30 @@
-<p>play-card works!</p>
+<a
+  class="card play-card"
+  [routerLink]="['/log-play', play().id, 'edit']"
+  routerDirection="forward"
+>
+  <span class="title-row">
+    @if (showGameName()) {
+      <span class="name">{{ play().gameName }}</span>
+      <span class="date">{{ dateLabel() }}</span>
+    } @else {
+      <span class="name">{{ dateLabel() }}</span>
+    }
+  </span>
+
+  <span class="fact">
+    <ion-icon name="people-outline" aria-hidden="true"></ion-icon>
+    {{ playersLabel() }}
+  </span>
+  <span class="fact">
+    <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+    {{ timeLabel() }}
+  </span>
+  @if (winnersLabel(); as winners) {
+    <span class="fact">
+      <ion-icon name="trophy" aria-hidden="true"></ion-icon>
+      <span class="sr-only">Winner:</span>
+      {{ winners }}
+    </span>
+  }
+</a>
