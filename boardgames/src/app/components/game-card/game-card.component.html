@@ -1,1 +1,41 @@
-<p>game-card works!</p>
+<a
+  class="card game-card"
+  [routerLink]="['/tabs/games', game().id]"
+  routerDirection="forward"
+>
+  <span class="title-row">
+    <span class="name">{{ game().name }}</span>
+    @if (game().favorite) {
+      <ion-icon class="heart" name="heart" role="img" aria-label="Favorite"></ion-icon>
+    }
+  </span>
+
+  <span class="facts">
+    <span class="fact">
+      <ion-icon name="people-outline" aria-hidden="true"></ion-icon>
+      {{ playersLabel() }}
+    </span>
+    <span class="fact">
+      <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+      {{ timeLabel() }}
+    </span>
+    <span class="fact">
+      <ion-icon name="contrast-outline" aria-hidden="true"></ion-icon>
+      {{ game().complexity }} (complexity)
+    </span>
+  </span>
+
+  @if (playedLabel(); as played) {
+    <span class="stats">
+      <span>
+        {{ played }}
+        @if (totalTimeLabel(); as total) {
+          {{ total }}
+        }
+      </span>
+      @if (lastPlayedLabel(); as last) {
+        <span>{{ last }}</span>
+      }
+    </span>
+  }
+</a>

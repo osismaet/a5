@@ -1,0 +1,55 @@
+:host {
+  display: block;
+  min-width: 0; /* lets long names wrap inside a grid column */
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  color: var(--app-dark);
+  text-decoration: none;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.name {
+  font-weight: 700;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.heart {
+  flex: none;
+  color: var(--app-danger);
+}
+
+.facts,
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+}
+
+.fact {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fact ion-icon {
+  flex: none;
+  font-size: 1rem;
+}
+
+.stats {
+  margin-top: auto; /* keeps "Played..." lines aligned at the bottom across a row of cards */
+  color: var(--app-light-brown);
+}
