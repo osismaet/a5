@@ -10,5 +10,125 @@
 
 <ion-content>
   <h1 class="page-title">{{ isEdit() ? 'Edit game' : 'Add game' }}</h1>
-  <p class="page-padding muted">form later</p>
+
+  @if (notFound()) {
+    <app-empty-state title="Game not found." message="It may have been deleted." />
+    <div class="center-row">
+      <ion-button (click)="leave()">Go back</ion-button>
+    </div>
+  } @else if (loaded()) {
+    <form class="game-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <!-- Owned / Wishlist -->
+      <div class="chip-group" role="group" aria-label="Add to">
+        <button type="button" class="chip" [class.active]="isOwned()"
+                [attr.aria-pressed]="isOwned()" (click)="setStatus('owned')">Owned</button>
+        <button type="button" class="chip" [class.active]="!isOwned()"
+                [attr.aria-pressed]="!isOwned()" (click)="setStatus('wishlist')">Wishlist</button>
+      </div>
+
+      <!-- Name -->
+      <label class="field-label" for="game-name">Game name</label>
+      <input
+        id="game-name" class="field" type="text" formControlName="name"
+        autocomplete="off" autocapitalize="words" enterkeyhint="next"
+        [attr.aria-invalid]="error('name') ? true : null"
+        [attr.aria-describedby]="error('name') ? 'name-error' : null"
+      />
+      @if (error('name'); as msg) {
+        <p class="error-text" id="name-error" role="alert">{{ msg }}</p>
+      }
+
+      <!-- Players -->
+      <fieldset>
+        <legend class="field-label">Number of players</legend>
+        <div class="two-col">
+          <div>
+            <label class="sub-label" for="min-players">Fewest</label>
+            <input
+              id="min-players" class="field" type="number" inputmode="numeric" formControlName="minPlayers"
+              enterkeyhint="next"
+              [attr.aria-invalid]="error('minPlayers') ? true : null"
+              [attr.aria-describedby]="error('minPlayers') ? 'min-error' : null"
+            />
+          </div>
+          <div>
+            <label class="sub-label" for="max-players">Most</label>
+            <input
+              id="max-players" class="field" type="number" inputmode="numeric" formControlName="maxPlayers"
+              enterkeyhint="next"
+              [attr.aria-invalid]="error('maxPlayers') ? true : null"
+              [attr.aria-describedby]="error('maxPlayers') ? 'max-error' : null"
+            />
+          </div>
+        </div>
+        @if (error('minPlayers'); as msg) {
+          <p class="error-text" id="min-error" role="alert">{{ msg }}</p>
+        }
+        @if (error('maxPlayers'); as msg) {
+          <p class="error-text" id="max-error" role="alert">{{ msg }}</p>
+        }
+      </fieldset>
+
+      <!-- Time -->
+      <label class="field-label" for="play-time">Play time (minutes)</label>
+      <input
+        id="play-time" class="field" type="number" inputmode="numeric" formControlName="playTime"
+        enterkeyhint="done"
+        [attr.aria-invalid]="error('playTime') ? true : null"
+        [attr.aria-describedby]="error('playTime') ? 'time-error' : null"
+      />
+      @if (error('playTime'); as msg) {
+        <p class="error-text" id="time-error" role="alert">{{ msg }}</p>
+      }
+
+      <!-- Complexity -->
+      <fieldset>
+        <legend class="field-label">Complexity (1-5)</legend>
+        <p class="hint" id="complexity-hint">1 is easy to learn, 5 takes a while to master.</p>
+        <div
+          class="chip-group" role="group" aria-label="Complexity" aria-describedby="complexity-hint"
+          [attr.aria-invalid]="error('complexity') ? true : null"
+        >
+          @for (level of complexityOptions; track level) {
+            <button
+              type="button" class="chip"
+              [class.active]="form.controls.complexity.value === level"
+              [attr.aria-pressed]="form.controls.complexity.value === level"
+              (click)="setComplexity(level)"
+            >{{ level }}</button>
+          }
+        </div>
+        @if (error('complexity'); as msg) {
+          <p class="error-text" role="alert">{{ msg }}</p>
+        }
+      </fieldset>
+
+      <!-- Rating: only for games you own -->
+      @if (isOwned()) {
+        <fieldset>
+          <legend class="field-label">Rating <span class="muted optional">(optional)</span></legend>
+          <app-star-rating
+            groupLabel="Your rating"
+            [value]="form.controls.rating.value"
+            (valueChange)="setRating($event)"
+          />
+        </fieldset>
+      }
+
+      <!-- Notes -->
+      <label class="field-label" for="game-notes">Notes <span class="muted optional">(optional)</span></label>
+      <textarea
+        id="game-notes" class="field" rows="3" formControlName="notes"
+        [attr.aria-invalid]="error('notes') ? true : null"
+        [attr.aria-describedby]="error('notes') ? 'notes-error' : null"
+      ></textarea>
+      @if (error('notes'); as msg) {
+        <p class="error-text" id="notes-error" role="alert">{{ msg }}</p>
+      }
+
+      <div class="actions">
+        <ion-button type="submit" [disabled]="saving()">Save</ion-button>
+      </div>
+    </form>
+  }
 </ion-content>

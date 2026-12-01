@@ -181,6 +181,7 @@ export class CollectionPage {
   }
 
   addGame(): void {
-    this.nav.navigateForward('/game/new');
+    // opens the form on the same tab you are looking at (Owned or Wishlist)
+    this.nav.navigateForward('/game/new', { queryParams: { status: this.segment() } });
   }
 }

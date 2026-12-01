@@ -168,6 +168,9 @@ ion-segment-button {
   --color-checked: var(--app-dark);
   --indicator-color: var(--app-dark);
   --background-checked: transparent;
+  --background-focused: transparent;
+  --background-hover: transparent;
+  --background-activated: transparent;
   text-transform: none;
   font-weight: 700;
   min-height: 44px;
@@ -250,3 +253,5 @@ ion-alert {
 .safe-area-bar {
   --min-height: 0;
 }
+
+.alert-button-role-destructive { color: var(--app-danger) !important; }
