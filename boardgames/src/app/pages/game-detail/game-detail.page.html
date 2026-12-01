@@ -23,7 +23,10 @@
       {{ game.minPlayers }}-{{ game.maxPlayers }} players · {{ game.playTime }} min · played
       {{ game.timesPlayed }} times
     </p>
-    <p class="page-padding muted">build full screen later.</p>
+    <div class="page-padding">
+      <app-star-rating [value]="game.rating" [readOnly]="true" [showLabel]="true" />
+    </div>
+    <p class="page-padding muted">The full detail screen is built in step 7.</p>
   }
 
   <!-- Opens the Log Play form with this game preselected -->

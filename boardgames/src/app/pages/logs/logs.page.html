@@ -1,13 +1,24 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>logs</ion-title>
-  </ion-toolbar>
+<ion-header class="ion-no-border">
+  <ion-toolbar class="safe-area-bar"></ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">logs</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <h1 class="page-title">Game Logs</h1>
+
+  @if (plays$ | async; as plays) {
+    @if (plays.length === 0) {
+      <app-empty-state
+        title="No logs yet!"
+        message="Add a log by tapping the 'Log play' button in the bottom right!"
+      />
+    } @else {
+      <div class="play-list">
+        @for (play of plays; track play.id) {
+          <app-play-card [play]="play" />
+        }
+      </div>
+    }
+  }
+
+  <app-log-play-fab slot="fixed" />
 </ion-content>

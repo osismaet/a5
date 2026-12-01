@@ -16,6 +16,7 @@ import { pencil } from 'ionicons/icons';
 import { switchMap } from 'rxjs';
 
 import { LogPlayFabComponent } from '../../components/log-play-fab/log-play-fab.component';
+import { StarRatingComponent } from '../../components/star-rating/star-rating.component';
 import { GameService } from '../../services/game.service';
 
 @Component({
@@ -32,6 +33,7 @@ import { GameService } from '../../services/game.service';
     IonIcon,
     IonToolbar,
     LogPlayFabComponent,
+    StarRatingComponent,
   ],
 })
 export class GameDetailPage {
