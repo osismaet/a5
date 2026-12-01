@@ -1,0 +1,49 @@
+:host {
+  display: inline-block;
+}
+
+ion-icon {
+  color: var(--app-light-brown);
+}
+
+ion-icon.filled {
+  color: var(--app-star);
+}
+
+/* ---- Display version ---- */
+.readonly {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+
+.readonly .stars {
+  display: inline-flex;
+}
+
+.readonly ion-icon {
+  font-size: 1rem;
+}
+
+/* ---- Editable version: each star is a 48px tap target ---- */
+.editable {
+  display: flex;
+}
+
+.editable button {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.editable ion-icon {
+  font-size: 2rem;
+}

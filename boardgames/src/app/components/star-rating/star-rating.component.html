@@ -1,1 +1,27 @@
-<p>star-rating works!</p>
+@if (readOnly()) {
+  <span class="rating readonly" role="img" [attr.aria-label]="summary()">
+    @if (showLabel()) {
+      <span class="text" aria-hidden="true">{{ shortLabel() }}</span>
+    }
+    <span class="stars" aria-hidden="true">
+      @for (n of stars; track n) {
+        <ion-icon [name]="n <= value() ? 'star' : 'star-outline'" [class.filled]="n <= value()"></ion-icon>
+      }
+    </span>
+  </span>
+} @else {
+  <div class="rating editable" role="radiogroup" [attr.aria-label]="groupLabel()" (keydown)="onKeydown($event)">
+    @for (n of stars; track n) {
+      <button
+        type="button"
+        role="radio"
+        [attr.aria-checked]="value() === n"
+        [attr.aria-label]="n === 1 ? '1 star' : n + ' stars'"
+        [tabIndex]="tabIndexFor(n)"
+        (click)="pick(n)"
+      >
+        <ion-icon [name]="n <= value() ? 'star' : 'star-outline'" [class.filled]="n <= value()" aria-hidden="true"></ion-icon>
+      </button>
+    }
+  </div>
+}
