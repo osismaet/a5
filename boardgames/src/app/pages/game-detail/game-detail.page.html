@@ -8,27 +8,108 @@
         aria-label="Back to game collection"
       ></ion-back-button>
     </ion-buttons>
-    <ion-buttons slot="end">
-      <ion-button color="primary" aria-label="Edit game" (click)="edit()">
-        <ion-icon slot="icon-only" name="pencil" aria-hidden="true"></ion-icon>
-      </ion-button>
-    </ion-buttons>
+    @if (game(); as g) {
+      <ion-buttons slot="end">
+        <ion-button
+          color="primary"
+          [attr.aria-label]="g.favorite ? 'Remove from favorites' : 'Add to favorites'"
+          [attr.aria-pressed]="g.favorite"
+          (click)="toggleFavorite(g)"
+        >
+          <ion-icon slot="icon-only" [name]="g.favorite ? 'heart' : 'heart-outline'" aria-hidden="true"></ion-icon>
+        </ion-button>
+        <ion-button color="primary" aria-label="Edit game" (click)="edit()">
+          <ion-icon slot="icon-only" name="pencil" aria-hidden="true"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    }
   </ion-toolbar>
 </ion-header>
 
 <ion-content>
-  @if (game$ | async; as game) {
-    <h1 class="page-title">{{ game.name }}</h1>
-    <p class="page-padding">
-      {{ game.minPlayers }}-{{ game.maxPlayers }} players · {{ game.playTime }} min · played
-      {{ game.timesPlayed }} times
-    </p>
-    <div class="page-padding">
-      <app-star-rating [value]="game.rating" [readOnly]="true" [showLabel]="true" />
-    </div>
-    <p class="page-padding muted">Full screen built later</p>
-  }
+  @if (game(); as g) {
+    <h1 class="page-title">{{ g.name }}</h1>
 
-  <!-- Opens the Log Play form with this game preselected -->
-  <app-log-play-fab slot="fixed" [gameId]="+id()" />
+    <div class="detail">
+      <p class="info">
+        {{ g.minPlayers === g.maxPlayers ? g.minPlayers : g.minPlayers + '-' + g.maxPlayers }}
+        {{ g.maxPlayers === 1 ? 'player' : 'players' }} · {{ g.playTime }} min · complexity {{ g.complexity }}/5
+        @if (g.status === 'wishlist') { · <strong>Wishlist</strong> }
+      </p>
+
+      @if (g.status === 'owned') {
+        <section aria-labelledby="rating-title">
+          <h2 class="section-title" id="rating-title">Your rating</h2>
+          <app-star-rating
+            groupLabel="Your rating"
+            [showLabel]="true"
+            [value]="g.rating"
+            (valueChange)="setRating(g, $event)"
+          />
+        </section>
+
+        <section aria-labelledby="stats-title">
+          <h2 class="section-title" id="stats-title">Stats</h2>
+          @if (g.timesPlayed === 0) {
+            <p class="muted">Not played yet. Log your first play with the button below!</p>
+          } @else {
+            <div class="tiles">
+              <app-stat-tile [value]="g.timesPlayed" label="times played" />
+              <app-stat-tile [value]="totalTime()" label="total time" />
+              <app-stat-tile [value]="lastPlayedLabel()" label="last played" />
+            </div>
+            <dl class="facts">
+              @if (g.lastWinner) {
+                <div><dt>Last winner</dt><dd>{{ g.lastWinner }}</dd></div>
+              }
+              @if (g.mostWins) {
+                <div><dt>Most wins</dt><dd>{{ g.mostWins }}</dd></div>
+              }
+            </dl>
+          }
+        </section>
+      } @else {
+        <ion-button class="move-btn" (click)="moveToOwned(g)">I got this game</ion-button>
+      }
+
+      @if (g.notes) {
+        <section aria-labelledby="notes-title">
+          <h2 class="section-title" id="notes-title">Notes</h2>
+          <p class="notes">{{ g.notes }}</p>
+        </section>
+      }
+
+      @if (g.status === 'owned') {
+        <section aria-labelledby="history-title">
+          <h2 class="section-title" id="history-title">Play history</h2>
+          @if (plays$ | async; as plays) {
+            @if (plays.length === 0) {
+              <p class="muted">No plays logged yet.</p>
+            } @else {
+              <div class="play-list">
+                @for (play of plays; track play.id) {
+                  <app-play-card [play]="play" [showGameName]="false" />
+                }
+              </div>
+            }
+          }
+        </section>
+      }
+
+      <div class="delete-row">
+        <ion-button fill="outline" class="delete-btn" (click)="confirmDelete(g)">
+          <ion-icon slot="start" name="trash-outline" aria-hidden="true"></ion-icon>
+          Delete game
+        </ion-button>
+      </div>
+    </div>
+
+    @if (g.status === 'owned') {
+      <app-log-play-fab slot="fixed" [gameId]="g.id!" />
+    }
+  } @else if (game() === undefined) {
+    <h1 class="page-title">Game not found.</h1>
+    <app-empty-state title="It may have been deleted." message="Head back to your collection." />
+    <div class="center-row"><ion-button (click)="goBack()">Go back</ion-button></div>
+  }
 </ion-content>
