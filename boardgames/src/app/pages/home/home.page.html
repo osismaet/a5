@@ -4,7 +4,80 @@
 
 <ion-content>
   <h1 class="page-title">What to play today?</h1>
-  <p class="page-padding muted">built later</p>
+
+  @if (ready()) {
+    @if (ownedCount() === 0) {
+      <app-empty-state title="No games yet!" message="Add a game to your collection and I'll help you pick what to play." />
+      <div class="center-row"><ion-button (click)="addGame()">Add game</ion-button></div>
+    } @else {
+      <section class="picker" aria-label="Game picker">
+        <p class="group-label" id="players-label">Number of players</p>
+        <div class="chip-group" role="group" aria-labelledby="players-label">
+          <button type="button" class="chip" [class.active]="players() === null"
+                  [attr.aria-pressed]="players() === null" (click)="setPlayers(null)">Any</button>
+          @for (n of playerOptions; track n) {
+            <button type="button" class="chip" [class.active]="players() === n"
+                    [attr.aria-pressed]="players() === n" (click)="setPlayers(n)">{{ n }}</button>
+          }
+        </div>
+
+        <p class="group-label" id="time-label">Play time (up to)</p>
+        <div class="chip-group" role="group" aria-labelledby="time-label">
+          <button type="button" class="chip" [class.active]="maxMinutes() === null"
+                  [attr.aria-pressed]="maxMinutes() === null" (click)="setTime(null)">Any</button>
+          @for (t of timeOptions; track t.value) {
+            <button type="button" class="chip" [class.active]="maxMinutes() === t.value"
+                    [attr.aria-pressed]="maxMinutes() === t.value" (click)="setTime(t.value)">{{ t.label }}</button>
+          }
+        </div>
+
+        <p class="group-label" id="complexity-label">Complexity (up to)</p>
+        <div class="chip-group" role="group" aria-labelledby="complexity-label">
+          <button type="button" class="chip" [class.active]="maxComplexity() === null"
+                  [attr.aria-pressed]="maxComplexity() === null" (click)="setComplexity(null)">Any</button>
+          @for (c of complexityOptions; track c) {
+            <button type="button" class="chip" [class.active]="maxComplexity() === c"
+                    [attr.aria-pressed]="maxComplexity() === c" (click)="setComplexity(c)">{{ c }}</button>
+          }
+        </div>
+
+        <p class="match-count" aria-live="polite">
+          {{ matchCount() }} {{ matchCount() === 1 ? 'game fits' : 'games fit' }}
+        </p>
+
+        <div class="button-row">
+          <ion-button [disabled]="busy()" (click)="find()">Find game</ion-button>
+          <ion-button fill="outline" [disabled]="busy()" (click)="random()">Random game</ion-button>
+          <ion-button fill="clear" [disabled]="!hasCriteria() && outcome().kind === 'none'" (click)="reset()">Reset</ion-button>
+        </div>
+
+        <!-- The answer. role=status makes screen readers announce it. -->
+        <div class="result" role="status">
+          @if (found(); as game) {
+            <div class="result-card">
+              <h2 class="result-title">Game found!</h2>
+              <app-game-card [game]="game" />
+              <div class="result-actions">
+                <ion-button (click)="logPlay(game.id!)">Log play</ion-button>
+                <ion-button fill="outline" (click)="find()">Try another</ion-button>
+              </div>
+            </div>
+          } @else if (outcome().kind === 'noMatch') {
+            <app-empty-state title="No games match." message="Try a longer play time or a simpler game, or press Reset." />
+          }
+        </div>
+      </section>
+
+      <section class="recent" aria-labelledby="recent-title">
+        <h2 class="section-title" id="recent-title">Recent games</h2>
+        <div class="game-grid">
+          @for (game of recent(); track game.id) {
+            <app-game-card [game]="game" />
+          }
+        </div>
+      </section>
+    }
+  }
 
   <app-log-play-fab slot="fixed" />
 </ion-content>
