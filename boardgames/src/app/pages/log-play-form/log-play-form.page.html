@@ -10,8 +10,149 @@
 
 <ion-content>
   <h1 class="page-title">{{ isEdit() ? 'Edit play' : 'Log play' }}</h1>
-  <p class="page-padding muted">form later</p>
-  @if (gameId()) {
-    <p class="page-padding">Game {{ gameId() }} will be preselected here.</p>
+
+  @if (notFound()) {
+    <app-empty-state title="Play not found." message="It may have been deleted." />
+    <div class="center-row"><ion-button (click)="leave()">Go back</ion-button></div>
+  } @else if (loaded() && gameOptions().length === 0) {
+    <app-empty-state title="No games yet!" message="Add a game to your collection before logging a play." />
+    <div class="center-row"><ion-button (click)="close()">Go back</ion-button></div>
+  } @else if (loaded()) {
+    <form class="play-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <!-- Game -->
+      <label class="field-label" for="play-game">Game</label>
+      <select
+        id="play-game" class="field" formControlName="gameId" (change)="onGameChange()"
+        [attr.aria-invalid]="error('gameId') ? true : null"
+        [attr.aria-describedby]="error('gameId') ? 'game-error' : null"
+      >
+        <option [ngValue]="null" disabled>Choose a game</option>
+        @for (g of gameOptions(); track g.id) {
+          <option [ngValue]="g.id">{{ g.name }}</option>
+        }
+      </select>
+      @if (error('gameId'); as msg) {
+        <p class="error-text" id="game-error" role="alert">{{ msg }}</p>
+      }
+
+      <!-- Date -->
+      <label class="field-label" for="play-date">Date</label>
+      <input
+        id="play-date" class="field" type="date" formControlName="date" [max]="today"
+        [attr.aria-invalid]="error('date') ? true : null"
+        [attr.aria-describedby]="error('date') ? 'date-error' : null"
+      />
+      @if (error('date'); as msg) {
+        <p class="error-text" id="date-error" role="alert">{{ msg }}</p>
+      }
+
+      <!-- Times -->
+      <fieldset>
+        <legend class="field-label">Time</legend>
+        <div class="two-col">
+          <div>
+            <label class="sub-label" for="play-start">Start</label>
+            <input id="play-start" class="field" type="time" formControlName="startTime" (input)="onStartInput()" />
+          </div>
+          <div>
+            <label class="sub-label" for="play-end">End</label>
+            <input
+              id="play-end" class="field" type="time" formControlName="endTime"
+              [attr.aria-invalid]="error('endTime') ? true : null"
+              [attr.aria-describedby]="error('endTime') ? 'time-error' : null"
+            />
+          </div>
+        </div>
+        @if (error('endTime'); as msg) {
+          <p class="error-text" id="time-error" role="alert">{{ msg }}</p>
+        } @else {
+          <p class="hint" aria-live="polite">{{ durationLabel() }}</p>
+        }
+      </fieldset>
+
+      <!-- Players -->
+      <fieldset>
+        <legend class="field-label">Players</legend>
+
+        @if (players().length > 0) {
+          <ul class="chip-list" aria-label="Players in this game">
+            @for (name of players(); track name) {
+              <li>
+                <button type="button" class="chip removable" (click)="removePlayer(name)"
+                        [attr.aria-label]="'Remove ' + name">
+                  {{ name }} <ion-icon name="close" aria-hidden="true"></ion-icon>
+                </button>
+              </li>
+            }
+          </ul>
+        }
+
+        <div class="add-row">
+          <input
+            id="player-input" class="field" type="text" autocomplete="off" autocapitalize="words"
+            enterkeyhint="done" aria-label="Add a player" placeholder="Add a player"
+            [maxLength]="30"
+            [value]="playerText()" (input)="onPlayerInput($event)" (keydown.enter)="onPlayerEnter($event)"
+            [attr.aria-invalid]="playersError() ? true : null"
+            [attr.aria-describedby]="playersError() ? 'players-error' : null"
+          />
+          <ion-button fill="outline" type="button" (click)="addPlayer(playerText())"
+                      [disabled]="playerText().trim() === ''">Add</ion-button>
+        </div>
+        @if (playersError(); as msg) {
+          <p class="error-text" id="players-error" role="alert">{{ msg }}</p>
+        }
+
+        @if (suggestions().length > 0) {
+          <p class="hint" id="suggest-hint">Played before:</p>
+          <ul class="chip-list" aria-describedby="suggest-hint">
+            @for (name of suggestions(); track name) {
+              <li>
+                <button type="button" class="chip" (click)="addPlayer(name)"
+                        [attr.aria-label]="'Add ' + name">+ {{ name }}</button>
+              </li>
+            }
+          </ul>
+        }
+      </fieldset>
+
+      <!-- Winners -->
+      @if (players().length > 0) {
+        <fieldset>
+          <legend class="field-label">Winners <span class="muted optional">(optional)</span></legend>
+          <ul class="chip-list">
+            @for (name of players(); track name) {
+              <li>
+                <button type="button" class="chip" [class.active]="winners().includes(name)"
+                        [attr.aria-pressed]="winners().includes(name)" (click)="toggleWinner(name)">
+                  {{ name }}
+                </button>
+              </li>
+            }
+          </ul>
+        </fieldset>
+      }
+
+      <!-- Notes -->
+      <label class="field-label" for="play-notes">Notes <span class="muted optional">(optional)</span></label>
+      <textarea
+        id="play-notes" class="field" rows="3" formControlName="notes"
+        [attr.aria-invalid]="error('notes') ? true : null"
+        [attr.aria-describedby]="error('notes') ? 'notes-error' : null"
+      ></textarea>
+      @if (error('notes'); as msg) {
+        <p class="error-text" id="notes-error" role="alert">{{ msg }}</p>
+      }
+
+      <div class="actions">
+        @if (isEdit()) {
+          <ion-button fill="outline" class="delete-btn" type="button" (click)="confirmDelete()">
+            <ion-icon slot="start" name="trash-outline" aria-hidden="true"></ion-icon>
+            Delete
+          </ion-button>
+        }
+        <ion-button type="submit" [disabled]="saving()">Save</ion-button>
+      </div>
+    </form>
   }
 </ion-content>

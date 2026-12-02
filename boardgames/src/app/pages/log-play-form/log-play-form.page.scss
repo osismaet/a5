@@ -1,0 +1,163 @@
+.play-form {
+  padding: 0 16px 48px;
+}
+
+/* A <fieldset> groups related inputs for screen readers; remove its default box */
+fieldset {
+  min-width: 0;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+.sub-label {
+  display: block;
+  margin: 0 0 4px;
+  font-size: 0.85rem;
+  color: var(--app-light-brown);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.hint {
+  margin: -2px 0 8px;
+  font-size: 0.85rem;
+  color: var(--app-light-brown);
+}
+
+.optional {
+  font-weight: 400;
+}
+
+/* ---- Text and number boxes ---- */
+.field {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  background: var(--app-surface);
+  color: var(--app-dark);
+  font: inherit;
+}
+
+textarea.field {
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+/* A red outline marks a field that needs attention (the message below says why) */
+.field[aria-invalid='true'] {
+  border-color: var(--app-danger);
+}
+
+/* hide the tiny up/down arrows on number boxes: they are hard to tap */
+input[type='number'] {
+  appearance: textfield;
+}
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+/* ---- Chips (Owned/Wishlist, complexity) ---- */
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--app-border);
+  border-radius: 12px;
+  background: var(--app-surface);
+  color: var(--app-dark);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.chip.active {
+  background: var(--app-light-brown);
+  border-color: var(--app-light-brown);
+  color: #ffffff;
+}
+
+.chip-group[aria-invalid='true'] .chip:not(.active) {
+  border-color: var(--app-danger);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 32px;
+}
+
+.center-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+select.field {
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'><path d='M1 1l6 6 6-6' fill='none' stroke='%23392326' stroke-width='2'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+
+input[type='date'].field,
+input[type='time'].field {
+  min-width: 0;
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.chip.removable {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.add-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.add-row ion-button {
+  margin: 0;
+}
+
+.actions {
+  gap: 12px;
+}
+
+.delete-btn {
+  --color: var(--app-danger);
+  --border-color: var(--app-danger);
+  margin: 0;
+}
