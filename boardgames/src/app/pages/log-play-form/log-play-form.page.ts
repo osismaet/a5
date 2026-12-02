@@ -312,20 +312,22 @@ export class LogPlayFormPage implements OnInit {
     await alert.present();
   }
 
-  private async remove(): Promise<void> {
-    const deleted = await this.plays.delete(Number(this.id()));
-    this.form.markAsPristine();
-    this.listsChanged.set(false);
-    this.leave();
-    if (!deleted) return;
-    const toast = await this.toasts.create({
-      message: 'Play deleted',
-      duration: 6000,
-      position: 'top',
-      buttons: [{ text: 'Undo', handler: () => void this.plays.restore(deleted) }],
-    });
-    await toast.present();
-  }
+private async remove(): Promise<void> {
+  const deleted = await this.plays.delete(Number(this.id()));
+  this.form.markAsPristine();
+  this.listsChanged.set(false);
+  this.leave();
+  if (!deleted) return;
+  await new Promise((resolve) => setTimeout(resolve, 600));
+  const toast = await this.toasts.create({
+    message: 'Play deleted',
+    duration: 6000,
+    position: 'bottom',
+    positionAnchor: document.querySelector<HTMLElement>('ion-tab-bar') ?? undefined,
+    buttons: [{ text: 'Undo', handler: () => void this.plays.restore(deleted) }],
+  });
+  await toast.present();
+}
 
   leave(): void {
     const gameId = this.gameId();

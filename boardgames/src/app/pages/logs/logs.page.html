@@ -5,20 +5,105 @@
 <ion-content>
   <h1 class="page-title">Game Logs</h1>
 
-  @if (plays$ | async; as plays) {
-    @if (plays.length === 0) {
+  @if (ready()) {
+    @if (allPlays()!.length === 0) {
       <app-empty-state
         title="No logs yet!"
         message="Add a log by tapping the 'Log play' button in the bottom right!"
       />
     } @else {
-      <div class="play-list">
-        @for (play of plays; track play.id) {
-          <app-play-card [play]="play" />
-        }
+      <div class="controls">
+        <!-- Month navigator -->
+        <div class="month-nav" role="group" aria-label="Choose month">
+          <ion-button fill="clear" aria-label="Previous month" [disabled]="isEarliestMonth()" (click)="changeMonth(-1)">
+            <ion-icon slot="icon-only" name="chevron-back" aria-hidden="true"></ion-icon>
+          </ion-button>
+          <h2 class="month-name" aria-live="polite">{{ monthName() }}</h2>
+          <ion-button fill="clear" aria-label="Next month" [disabled]="isCurrentMonth()" (click)="changeMonth(1)">
+            <ion-icon slot="icon-only" name="chevron-forward" aria-hidden="true"></ion-icon>
+          </ion-button>
+        </div>
+
+        <div class="button-row">
+          <ion-button fill="outline" size="small" [attr.aria-label]="'Sort by, currently ' + sortLabel()" (click)="openSort()">
+            <ion-icon slot="start" name="chevron-down" aria-hidden="true"></ion-icon>
+            Sort by
+          </ion-button>
+          <ion-button
+            fill="outline" size="small"
+            [attr.aria-label]="activeFilterCount() > 0 ? 'Filters, ' + activeFilterCount() + ' active' : 'Filters'"
+            (click)="filtersOpen.set(true)"
+          >
+            <ion-icon slot="start" name="options-outline" aria-hidden="true"></ion-icon>
+            Filters
+            @if (activeFilterCount() > 0) {
+              <span class="badge" aria-hidden="true">{{ activeFilterCount() }}</span>
+            }
+          </ion-button>
+        </div>
+
+        <p class="summary" aria-live="polite">{{ summary() }}</p>
       </div>
+
+      @if (visible().length > 0) {
+        <div class="play-list">
+          @for (play of visible(); track play.id) {
+            <app-play-card [play]="play" />
+          }
+        </div>
+      } @else if (activeFilterCount() > 0) {
+        <app-empty-state title="No plays match." message="Try different filters, or look at another month." />
+        <div class="clear-row">
+          <ion-button fill="outline" size="small" (click)="resetFilters()">Clear filters</ion-button>
+        </div>
+      } @else {
+        <app-empty-state
+          [title]="'No plays in ' + monthName() + '.'"
+          message="Use the arrows to look at another month."
+        />
+      }
     }
   }
 
   <app-log-play-fab slot="fixed" />
 </ion-content>
+
+<ion-modal
+  class="filters-modal"
+  [isOpen]="filtersOpen()"
+  (didDismiss)="filtersOpen.set(false)"
+  [initialBreakpoint]="0.6"
+  [breakpoints]="[0, 0.6, 1]"
+>
+  <ng-template>
+    <ion-content>
+      @let f = filters();
+      <div class="sheet">
+        <h2 class="sheet-title">Filters</h2>
+
+        <label class="group-label" for="filter-game">Game</label>
+        <select id="filter-game" class="field" (change)="onGameFilter($event)">
+          <option value="" [selected]="f.gameId === null">All games</option>
+          @for (g of gameChoices(); track g.id) {
+            <option [value]="g.id" [selected]="f.gameId === g.id">{{ g.name }}</option>
+          }
+        </select>
+
+        <label class="group-label" for="filter-player">Player</label>
+        <select id="filter-player" class="field" (change)="onPlayerFilter($event)">
+          <option value="" [selected]="f.player === null">All players</option>
+          @for (n of playerChoices(); track n) {
+            <option [value]="n" [selected]="f.player === n">{{ n }}</option>
+          }
+        </select>
+
+        <div class="sheet-actions">
+          <ion-button fill="outline" [disabled]="activeFilterCount() === 0" (click)="resetFilters()">Reset</ion-button>
+          <ion-button (click)="filtersOpen.set(false)">
+            Show {{ visible().length }} {{ visible().length === 1 ? 'play' : 'plays' }}
+          </ion-button>
+        </div>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>
