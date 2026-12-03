@@ -19,7 +19,7 @@
   min-width: 44px;
   min-height: 44px;
   padding: 0 16px;
-  border: 1.5px solid var(--app-border);
+  border: 1.5px solid var(--app-control-border);
   border-radius: 999px;
   background: var(--app-surface);
   color: var(--app-dark);
@@ -92,6 +92,7 @@
   margin-top: 16px;
 }
 
+/* the section already has side padding, so cancel the heading's own margin */
 .recent .section-title {
   margin-left: 0;
   margin-right: 0;
