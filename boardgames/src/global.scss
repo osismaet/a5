@@ -147,7 +147,7 @@ ion-button[fill='clear'] {
 ion-chip {
   --background: var(--app-surface);
   --color: var(--app-dark);
-  border: 1.5px solid var(--app-border);
+  border: 1.5px solid var(--app-control-border);
   min-height: 44px;
   font-weight: 500;
 }
@@ -255,3 +255,11 @@ ion-alert {
 }
 
 .alert-button-role-destructive { color: var(--app-danger) !important; }
+
+ion-button.ion-focused,
+ion-tab-button.ion-focused,
+ion-back-button.ion-focused {
+  outline: 3px solid var(--app-light-brown);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
